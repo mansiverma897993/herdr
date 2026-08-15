@@ -25,23 +25,34 @@ The skill is a Markdown instruction file for agents. If Herdr is already install
 
 ## Install it
 
-Install the skill with `npx skills`:
+Install the skill with `npx skills`. `npx skills add herdrdev/herdr` installs the copy from Herdr's `master` branch, which documents behavior that may be newer than your installed binary. On a stable release, install the copy that matches your version:
 
 ```bash
-npx skills add herdrdev/herdr --skill herdr -g
+herdr --version
+npx skills add herdrdev/herdr@v0.8.0 --skill herdr -g
 ```
+
+Replace `v0.8.0` with `v` plus the version reported by `herdr --version` (for example `herdr 0.8.0` maps to `v0.8.0`). Use the unpinned `herdrdev/herdr` form only when your binary is built from `master`, such as a preview or development build.
+
+Then verify that the installed skill matches your binary:
+
+```bash
+diff -u <(herdr --skill) ~/.agents/skills/herdr/SKILL.md
+```
+
+`herdr --skill` prints the release-matched copy bundled with the installed binary. If the installed skill differs, it describes behavior your binary does not have; reinstall it with the version tag from `herdr --version`.
 
 If you installed the skill while it lived at the repository root, rerun this add command once instead of using `skills update`. The add command replaces the oversized copy and records the new location.
 
 The `-g` flag installs it globally for supported agents. Omit `-g` to install it into the current project.
 
-Use the repository copy as the manual fallback and source of truth:
+Use the repository copy as the manual fallback and source of truth for the newest behavior:
 
 ```text
 https://github.com/herdrdev/herdr/blob/master/skills/herdr/SKILL.md
 ```
 
-For agents with a skill system, install that file as a skill named `herdr`. For agents without a skill system, paste the file into the agent's project or user instructions.
+The repository copy documents `master`; use `herdr --skill` when you need the exact instructions for your installed release. For agents with a skill system, install that file as a skill named `herdr`. For agents without a skill system, paste the file into the agent's project or user instructions.
 
 After installation, start the agent inside Herdr:
 
